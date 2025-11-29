@@ -1,0 +1,16 @@
+##docker run --name api-solid-pg -e POSTGRESQL_USERNAME=docker -e POSTGRESQL_PASSWORD=docker -e POSTGRESQL=apisolid -p 5432:5432 bitnamilegacy/postgresql
+
+services:
+  api-solid-pg:
+    image: bitnamilegacy/postgresql:latest
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRESQL_USERNAME=docker
+      - POSTGRESQL_PASSWORD=docker
+      - POSTGRESQL_DATABASE=api-solid
+    volumes:
+      - pgdata:/bitnami/postgresql
+
+volumes:
+  pgdata:
