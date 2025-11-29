@@ -16,4 +16,4 @@ if (_env.success === false) {
 }
 
 //se tudo certo eu importo o _env
-export const env = _env.data
+export const env = _env.data;
