@@ -47,6 +47,5 @@ model Gym {
   latitude    Decimal
   longitude   Decimal
   checkIns    CheckIn[]
-
   @@map("gyms")
 }
