@@ -1,14 +1,28 @@
 import { expect, test, describe, beforeEach, vi, afterEach } from "vitest";
 import { InMemoryCheckInsRepository } from "@/repositories/in-memory/in-memory-check-ins-repository.js";
 import { CheckInUseCase } from "./check-in.js";
+import { InMemoryGymsRepository } from "@/repositories/in-memory/in-memory-gyms-repository.js";
+import { Decimal } from "@prisma/client/runtime/index-browser";
 
 let checkInsRepository: InMemoryCheckInsRepository;
+let gymsRepository: InMemoryGymsRepository;
 let sut: CheckInUseCase;
 
 describe("Register Use Case", () => {
   beforeEach(() => {
     checkInsRepository = new InMemoryCheckInsRepository();
-    sut = new CheckInUseCase(checkInsRepository);
+    gymsRepository = new InMemoryGymsRepository();
+    sut = new CheckInUseCase(checkInsRepository, gymsRepository);
+
+    //garante que a academia exista antes de fazer o checkin do usuario em todos os testes (por isso coloquei no beforeEach)
+    gymsRepository.items.push({
+      id: "gym-01",
+      title: "JavaScript Gym",
+      description: "",
+      phone: "",
+      latitude: new Decimal(-27.2092052),
+      longitude: new Decimal(-49.6401091),
+    });
 
     vi.useFakeTimers();
   });
@@ -18,10 +32,12 @@ describe("Register Use Case", () => {
   });
 
   test("should be able to check in", async () => {
-    vi.setSystemTime(new Date(2022, 0, 20, 8, 0, 0));
+    // fazendo o ccheckin do usuario pra simular o comportamento real do sistema pra esse teste unitario
     const { checkIn } = await sut.execute({
       gymId: "gym-01",
       userId: "user-01",
+      userLatitude: -27.2092052,
+      userLongitude: -49.6401091,
     });
 
     expect(checkIn.id).toEqual(expect.any(String));
@@ -36,29 +52,38 @@ describe("Register Use Case", () => {
     await sut.execute({
       gymId: "gym-01",
       userId: "user-01",
+      userLatitude: -27.2092052,
+      userLongitude: -49.6401091,
     });
 
     await expect(() =>
       sut.execute({
         gymId: "gym-01",
         userId: "user-01",
+        userLatitude: -27.2092052,
+        userLongitude: -49.6401091,
       })
     ).rejects.toBeInstanceOf(Error);
   });
 
   test("should be able to check in twice but in diferrent days", async () => {
-    vi.setSystemTime(new Date(2022, 0, 20, 8, 0, 0));
+    vi.setSystemTime(new Date(2022, 0, 20, 8, 0, 0)); // o vi vai ser usado aqui pra simular a passagem do tempo
 
     await sut.execute({
       gymId: "gym-01",
       userId: "user-01",
+      userLatitude: -27.2092052,
+      userLongitude: -49.6401091,
     });
 
+    //o vi vai ser usado aqui pra simular a passagem do tempo 
     vi.setSystemTime(new Date(2022, 0, 21, 8, 0, 0));
 
     const { checkIn } = await sut.execute({
       gymId: "gym-01",
       userId: "user-01",
+      userLatitude: -27.2092052,
+      userLongitude: -49.6401091,
     });
 
     expect(checkIn.id).toEqual(expect.any(String));
