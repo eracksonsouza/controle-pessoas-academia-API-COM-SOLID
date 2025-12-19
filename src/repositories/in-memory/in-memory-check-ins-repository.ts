@@ -1,7 +1,8 @@
-import type { CheckIn, Prisma, User } from "generated/prisma/browser.js";
+import type { Prisma } from "generated/prisma/browser.js";
 import type { CheckInsRepository } from "../check-ins-repository.js";
 import { randomUUID } from "node:crypto";
 import dayjs from "dayjs";
+import type { CheckIn } from "generated/prisma/client.js";
 
 export class InMemoryCheckInsRepository implements CheckInsRepository {
   public items: CheckIn[] = [];
@@ -23,6 +24,15 @@ export class InMemoryCheckInsRepository implements CheckInsRepository {
     }
 
     return checkInOnSameDate;
+  }
+
+  async findManyByUserId(userId: string, page: number) {
+    return this.items
+    .filter((item) => item.user_id === userId)
+    //para fazer a paginaçao eu vou utilizar o metodo slice que vai fatiar o array
+    .slice((page - 1) * 20, page * 20) //se eu estiver na pagina 1 eu pego do 0 ao 20, se eu estiver na pagina 2 eu pego do 20 ao 40
+    //o metodo slice nao altera o array original, ele retorna um novo array fatiado
+    //entao eu posso chamar ele diretamente no this.items
   }
 
   async create(data: Prisma.CheckInUncheckedCreateInput) {
