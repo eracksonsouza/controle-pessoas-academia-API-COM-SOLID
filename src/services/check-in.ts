@@ -2,7 +2,6 @@ import type { CheckInsRepository } from "@/repositories/check-ins-repository.js"
 import type { GymsRepository } from "@/repositories/gyms-repository.js";
 import type { CheckIn } from "generated/prisma/browser.js";
 import { ResourceNotFoundError } from "./errors/resource-not-found-error.js";
-import { get } from "http";
 import { getDistanceBetweenCoordinates } from "@/utils/get-distance-between-coordinates.js";
 import { MaxNumberOfCheckInsError } from "./errors/max-number-of-check-ins-error.js";
 import { MaxDistanceError } from "./errors/max-distance-error.js";
