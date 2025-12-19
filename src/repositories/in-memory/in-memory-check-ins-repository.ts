@@ -29,10 +29,12 @@ export class InMemoryCheckInsRepository implements CheckInsRepository {
   async findManyByUserId(userId: string, page: number) {
     return this.items
     .filter((item) => item.user_id === userId)
-    //para fazer a paginaçao eu vou utilizar o metodo slice que vai fatiar o array
-    .slice((page - 1) * 20, page * 20) //se eu estiver na pagina 1 eu pego do 0 ao 20, se eu estiver na pagina 2 eu pego do 20 ao 40
-    //o metodo slice nao altera o array original, ele retorna um novo array fatiado
-    //entao eu posso chamar ele diretamente no this.items
+    .slice((page - 1) * 20, page * 20) 
+  }
+
+  async countByUserId(userId: string) {
+    return this.items
+    .filter((item) => item.user_id === userId).length;
   }
 
   async create(data: Prisma.CheckInUncheckedCreateInput) {
