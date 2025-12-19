@@ -2,6 +2,10 @@ import type { CheckInsRepository } from "@/repositories/check-ins-repository.js"
 import type { GymsRepository } from "@/repositories/gyms-repository.js";
 import type { CheckIn } from "generated/prisma/browser.js";
 import { ResourceNotFoundError } from "./errors/resource-not-found-error.js";
+import { get } from "http";
+import { getDistanceBetweenCoordinates } from "@/utils/get-distance-between-coordinates.js";
+import { MaxNumberOfCheckInsError } from "./errors/max-number-of-check-ins-error.js";
+import { MaxDistanceError } from "./errors/max-distance-error.js";
 
 interface CheckInUseCaseRequest {
   userId: string;
@@ -31,7 +35,16 @@ export class CheckInUseCase {
       throw new ResourceNotFoundError();
     }
 
-    // se a academia existir, verificar a distancia entre a academia e o usuario
+    const distance = getDistanceBetweenCoordinates(
+      { latitude: userLatitude, longitude: userLongitude },
+      { latitude: gym.latitude.toNumber(), longitude: gym.longitude.toNumber() }
+    );
+
+    const MAX_DISTANCE_IN_KILOMETERS = 0.1;
+
+    if (distance > MAX_DISTANCE_IN_KILOMETERS) {
+      throw new MaxDistanceError();
+    }
 
     const checkInOnSameDay = await this.checkInsRepository.findByUserIdOnDate(
       userId,
@@ -39,7 +52,7 @@ export class CheckInUseCase {
     );
 
     if (checkInOnSameDay) {
-      throw new Error();
+      throw new MaxNumberOfCheckInsError();
     }
 
     const checkIn = await this.checkInsRepository.create({
