@@ -3,13 +3,15 @@ import { InMemoryCheckInsRepository } from "@/repositories/in-memory/in-memory-c
 import { CheckInUseCase } from "./check-in.js";
 import { InMemoryGymsRepository } from "@/repositories/in-memory/in-memory-gyms-repository.js";
 import { Decimal } from "@prisma/client/runtime/index-browser";
+import { MaxNumberOfCheckInsError } from "./errors/max-number-of-check-ins-error.js";
+import { MaxDistanceError } from "./errors/max-distance-error.js";
 
 let checkInsRepository: InMemoryCheckInsRepository;
 let gymsRepository: InMemoryGymsRepository;
 let sut: CheckInUseCase;
 
 describe("Register Use Case", () => {
-  beforeEach(() => {
+  beforeEach(async () => {
     checkInsRepository = new InMemoryCheckInsRepository();
     gymsRepository = new InMemoryGymsRepository();
     sut = new CheckInUseCase(checkInsRepository, gymsRepository);
@@ -21,6 +23,14 @@ describe("Register Use Case", () => {
       phone: "",
       latitude: new Decimal(-27.2092052),
       longitude: new Decimal(-49.6401091),
+    });
+
+    await gymsRepository.create({
+      title: "Javascript gym",
+      description: null,
+      phone: null,
+      latitude: -27.2092052,
+      longitude: -49.6401091,
     });
 
     vi.useFakeTimers();
@@ -58,7 +68,7 @@ describe("Register Use Case", () => {
         userLatitude: -27.2092052,
         userLongitude: -49.6401091,
       })
-    ).rejects.toBeInstanceOf(Error);
+    ).rejects.toBeInstanceOf(MaxNumberOfCheckInsError);
   });
 
   test("should be able to check in twice but in diferrent days", async () => {
@@ -100,6 +110,6 @@ describe("Register Use Case", () => {
         userLatitude: -27.2092052,
         userLongitude: -49.6401091,
       })
-    ).rejects.toBeInstanceOf(Error);
+    ).rejects.toBeInstanceOf(MaxDistanceError);
   });
 });
