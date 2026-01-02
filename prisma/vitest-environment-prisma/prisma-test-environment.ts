@@ -2,7 +2,8 @@ import { randomUUID } from "node:crypto";
 import "dotenv/config";
 import type { Environment } from "vitest/environments";
 import { execSync } from "node:child_process";
-import { prisma } from "@/lib/prisma.js";
+import { PrismaClient } from "../../generated/prisma/client.js";
+import { PrismaPg } from "@prisma/adapter-pg";
 
 function generateDatabaseUrl(schema: string) {
   if (!process.env.DATABASE_URL) {
@@ -16,26 +17,30 @@ function generateDatabaseUrl(schema: string) {
 }
 
 let schema: string;
+let prisma: PrismaClient;
 
-export default <Environment>(<unknown>{
+export default {
   name: "prisma",
   transformMode: "ssr",
   async setup() {
-    // Aqui você pode adicionar qualquer configuração necessária antes dos testes serem executados
     schema = randomUUID();
     const databaseUrl = generateDatabaseUrl(schema);
 
     process.env.DATABASE_URL = databaseUrl;
 
     console.log(`Using database schema: ${schema}`);
-    execSync('npx prisma db push')
-  },
+    execSync("npx prisma db push");
 
-  async teardown() {
-    // Aqui você pode adicionar qualquer limpeza necessária após os testes serem executados
-    await prisma.$executeRawUnsafe(
-      `DROP SCHEMA IF EXISTS "${schema}" CASCADE;`
-    );
-    await prisma.$disconnect();
+    const adapter = new PrismaPg({ connectionString: databaseUrl });
+    prisma = new PrismaClient({ adapter });
+
+    return {
+      teardown: async () => {
+        await prisma.$executeRawUnsafe(
+          `DROP SCHEMA IF EXISTS "${schema}" CASCADE;`
+        );
+        await prisma.$disconnect();
+      },
+    };
   },
-});
+} satisfies Environment;
