@@ -3,6 +3,7 @@ import { app } from "../../../app.js";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { prisma } from "@/lib/prisma.js";
 import { randomUUID } from "crypto";
+import { createAndAuthenticateUser } from "@/utils/test/create-and-authenticate-user.js";
 
 describe("Profile (e2e)", () => {
   beforeAll(async () => {
@@ -15,20 +16,7 @@ describe("Profile (e2e)", () => {
   });
 
   test("should be able to get the profile of the authenticated user", async () => {
-    // const email = `${randomUUID()}@example.com`;
-
-    await request(app.server).post("/users").send({
-      name: "John Doe",
-      email: "johndoe@example.com",
-      password: "123456",
-    });
-
-    const authResponse = await request(app.server).post("/sessions").send({
-      email: "johndoe@example.com",
-      password: "123456",
-    });
-
-    const { token } = authResponse.body;
+    const { token } = await createAndAuthenticateUser(app);
 
     const profileResponse = await request(app.server)
       .get("/me")

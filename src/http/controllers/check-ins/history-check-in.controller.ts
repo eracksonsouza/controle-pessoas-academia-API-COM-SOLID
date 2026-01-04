@@ -1,0 +1,25 @@
+import type { FastifyRequest, FastifyReply } from "fastify";
+import { z } from "zod";
+import { makeFetchUserCheckInsHistoryUseCase } from "@/services/factories/make-fetch-user-check-ins-history-use-case.js";
+
+export async function historyCheckIn(
+  request: FastifyRequest,
+  reply: FastifyReply
+) {
+  const checkInHistoryQuerySchema = z.object({
+    page: z.coerce.number().min(1).default(1),
+  });
+
+  const { page } = checkInHistoryQuerySchema.parse(request.query);
+
+  const fetchUserCheckInsUseCase = makeFetchUserCheckInsHistoryUseCase();
+
+  const { checkIns } = await fetchUserCheckInsUseCase.execute({
+    userId: request.user.sub,
+    page,
+  });
+
+  return reply.status(200).send({
+    checkIns,
+  });
+}

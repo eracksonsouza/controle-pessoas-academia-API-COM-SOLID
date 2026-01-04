@@ -6,7 +6,6 @@ export async function checkInUser(
   request: FastifyRequest,
   reply: FastifyReply
 ) {
-  //validar quem é o usuário que está tentando fazer check-in
   const createCheckInParamsSchema = z.object({
     gymId: z.string().uuid(),
   });
@@ -22,14 +21,7 @@ export async function checkInUser(
 
   const { gymId } = createCheckInParamsSchema.parse(request.params);
 
-  //criar a instância do caso de uso de check-in
   const checkInUseCase = makeCheckInUseCase();
-
-  // // validar latitude e longitude do usuário
-  // const checkInBodySchema = z.object({
-  //   userLatitude: z.coerce.number(),
-  //   userLongitude: z.coerce.number(),
-  // });
 
   const { userLatitude, userLongitude } = createCheckInBodySchema.parse(request.body);
 
