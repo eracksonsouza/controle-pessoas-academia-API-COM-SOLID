@@ -35,7 +35,8 @@ describe("Gyms endpoints (e2e)", () => {
   });
 
   test("should be able to create a gym", async () => {
-    await request(app.server)
+    const { token } = await createAndAuthenticateUser(app, true);
+    const response = await request(app.server)
       .post("/gyms")
       .set("Authorization", `Bearer ${token}`)
       .send({
@@ -44,7 +45,8 @@ describe("Gyms endpoints (e2e)", () => {
         phone: "123-456-7890",
         latitude: -23.55052,
         longitude: -46.633308,
-      })
-      .expect(201);
+      });
+
+    expect(response.statusCode).toEqual(201);
   });
 });

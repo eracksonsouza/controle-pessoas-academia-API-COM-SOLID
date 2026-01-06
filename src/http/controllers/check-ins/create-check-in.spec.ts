@@ -45,7 +45,7 @@ describe("Check-ins endpoints (e2e)", () => {
   });
 
   test("should be able to make a check-in a gym", async () => {
-    const { token } = await createAndAuthenticateUser(app);
+    const { token } = await createAndAuthenticateUser(app, true);
 
     // Buscar o usuário criado e limpar seus check-ins
     const user = await prisma.user.findUnique({

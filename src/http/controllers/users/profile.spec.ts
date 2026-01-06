@@ -2,7 +2,6 @@ import request from "supertest";
 import { app } from "../../../app.js";
 import { afterAll, beforeAll, describe, expect, test } from "vitest";
 import { prisma } from "@/lib/prisma.js";
-import { randomUUID } from "crypto";
 import { createAndAuthenticateUser } from "@/utils/test/create-and-authenticate-user.js";
 
 describe("Profile (e2e)", () => {
