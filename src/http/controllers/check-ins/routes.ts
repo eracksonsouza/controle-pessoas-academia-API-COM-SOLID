@@ -4,6 +4,7 @@ import { checkInUser } from "./create-check-in.controller.js";
 import { validateCheckIn } from "./validade-check-in.controller.js";
 import { historyCheckIn } from "./history-check-in.controller.js";
 import { metricsCheckIn } from "./metrics-check-in.controller.js";
+import { verifyUserRole } from "@/http/middlewares/verify-user-role.js";
 
 export async function checkInsRoutes(app: FastifyInstance) {
   app.addHook("onRequest", verifyJWT); //as rotas daqui pra baixo somente os usuários autenticados podem acessar
@@ -12,5 +13,5 @@ export async function checkInsRoutes(app: FastifyInstance) {
   app.get("/check-ins/metrics", metricsCheckIn);
 
   app.post("/gyms/:gymId/check-ins", checkInUser);
-  app.patch("/check-ins?:checkInId/validate", validateCheckIn);
+  app.patch("/check-ins?:checkInId/validate", {onRequest: verifyUserRole("ADMIN")} , validateCheckIn);
 }
