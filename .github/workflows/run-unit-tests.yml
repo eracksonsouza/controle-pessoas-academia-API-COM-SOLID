@@ -17,5 +17,9 @@ jobs:
       - run: npm ci
 
       - run: npx prisma generate
+        env:
+          DATABASE_URL: "postgresql://user:password@localhost:5432/test?schema=public"
 
       - run: npm run test
+        env:
+          JWT_SECRET: testing
