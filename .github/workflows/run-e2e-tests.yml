@@ -12,7 +12,7 @@ jobs:
         image: bitnamilegacy/postgresql
         ports:
           - 5432:5432
-        environment:
+        env:
           - POSTGRESQL_USERNAME=docker
           - POSTGRESQL_PASSWORD=docker
           - POSTGRESQL_DATABASE=api-solid
@@ -21,10 +21,12 @@ jobs:
       - uses: actions/checkout@v3
       - uses: actions/setup-node@v3
         with:
-          node-version: '22'
-          cache: 'npm'
+          node-version: "22"
+          cache: "npm"
 
       - run: npm ci
+
+      - run: npx prisma generate
 
       - run: npm run e2e-test
         env:
