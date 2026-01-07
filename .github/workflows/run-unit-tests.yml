@@ -21,3 +21,5 @@ jobs:
           DATABASE_URL: "postgresql://user:password@localhost:5432/test?schema=public"
 
       - run: npm run test
+        env:
+          JWT_SECRET: testing
