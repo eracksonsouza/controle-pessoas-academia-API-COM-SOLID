@@ -8,8 +8,14 @@ import fastifyScalar from "@scalar/fastify-api-reference";
 import { usersRoutes } from "./http/controllers/users/routes.js";
 import { gymsRoutes } from "./http/controllers/gyms/routes.js";
 import { checkInsRoutes } from "./http/controllers/check-ins/routes.js";
+import cors from "@fastify/cors";
 
 export const app = fastify();
+
+await app.register(cors, {
+  origin: "http://localhost:5173",
+  credentials: true,
+});
 
 // Swagger para gerar spec OpenAPI
 app.register(fastifySwagger, {
