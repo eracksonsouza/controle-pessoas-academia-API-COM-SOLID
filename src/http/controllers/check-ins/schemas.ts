@@ -1,6 +1,4 @@
 import { z } from "zod";
-
-// Request schemas
 export const createCheckInParamsSchema = z.object({
   gymId: z.string().uuid().describe("ID da academia"),
 });
@@ -24,7 +22,6 @@ export const checkInHistoryQuerySchema = z.object({
   page: z.coerce.number().min(1).default(1).describe("Número da página"),
 });
 
-// Response schemas
 export const checkInSchema = z.object({
   id: z.string().uuid(),
   user_id: z.string().uuid(),

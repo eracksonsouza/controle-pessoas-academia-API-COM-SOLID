@@ -35,7 +35,7 @@ describe("Fetch User Check-in History Use Case", () => {
     ]);
   });
 
-  test("should be able to feth paginet check-in history", async () => {
+  test("should be able to fetch paginated check-in history", async () => {
     for (let i = 1; i <= 22; i++) {
       await checkInsRepository.create({
         gym_id: `gym-${i}`,

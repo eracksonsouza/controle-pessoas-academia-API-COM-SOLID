@@ -11,7 +11,6 @@ interface FetchUserCheckInsHistoryUseCaseResponse {
 }
 
 export class FetchUserCheckInsHistoryUseCase {
-  // gymsRepository removido: este use case so precisa de checkInsRepository.
   constructor(private checkInsRepository: CheckInsRepository) {}
 
   async execute({

@@ -18,6 +18,5 @@ export async function validateCheckIn(
     checkInId,
   });
 
-  //204 eh uma resposta sem conteúdo para indicar que a requisição foi bem sucedida
   return reply.status(204).send();
 }

@@ -22,15 +22,13 @@ export class RegisterUseCase {
     email,
     password,
   }: RegisterUseCaseRequest): Promise<RegisterUseCaseResponse> {
-    const password_hash = await hash(password, 6);
+    const password_hash = await hash(password, 12);
 
     const userWithSameEmail = await this.usersRepository.findByEmail(email);
 
     if (userWithSameEmail) {
       throw new UserAlreadyExistsError();
     }
-
-    //const prismaUsersRepository = new PrismaUsersRepository();
 
     const user = await this.usersRepository.create({
       name,

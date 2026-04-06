@@ -7,8 +7,7 @@ export function verifyUserRole(roleToVerify: 'ADMIN' | 'MEMBER') {
     if (role !== roleToVerify) {
       return reply
         .status(403)
-        .send({ message: "Unauthorized" });
+        .send({ message: "Forbidden" });
     }
   };
 }
-//parei aqui 

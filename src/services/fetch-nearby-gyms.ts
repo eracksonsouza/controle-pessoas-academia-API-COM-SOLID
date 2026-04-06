@@ -22,7 +22,7 @@ export class FetchNearbyGymsUseCase {
     const gyms = await this.gymsRepository.findManyNearby({
       latitude: userLatitude,
       longitude: userLongitude,
-      page, 
+      page,
     });
 
     return { gyms };

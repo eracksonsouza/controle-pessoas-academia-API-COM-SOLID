@@ -1,6 +1,4 @@
 import { z } from "zod";
-
-// Request schemas
 export const createGymBodySchema = z.object({
   title: z.string().describe("Nome da academia"),
   description: z
@@ -40,7 +38,6 @@ export const nearbyGymsQuerySchema = z.object({
     .describe("Número da página (paginação)"),
 });
 
-// Response schemas
 export const gymSchema = z.object({
   id: z.string().uuid(),
   title: z.string(),

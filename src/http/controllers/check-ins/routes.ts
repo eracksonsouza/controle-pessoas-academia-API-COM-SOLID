@@ -16,7 +16,7 @@ import {
 import { zodToJsonSchema } from "zod-to-json-schema";
 
 export async function checkInsRoutes(app: FastifyInstance) {
-  app.addHook("onRequest", verifyJWT); // Rotas protegidas - somente usuários autenticados
+  app.addHook("onRequest", verifyJWT);
 
   app.get("/check-ins/history", {
     schema: {

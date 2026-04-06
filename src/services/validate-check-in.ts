@@ -37,10 +37,8 @@ export class ValidadeCheckInUseCase {
       throw new LateCheckInValidationError();
     }
 
-    //ai se tudo der certo, a gente valida o check-in
     checkIn.validated_at = new Date();
 
-    // e salva o check-in validado no repositorio
     await this.checkInsRepository.save(checkIn);
 
     return {

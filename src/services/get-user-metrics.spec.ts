@@ -28,4 +28,12 @@ describe("Get User Metrics Use Case", () => {
 
     expect(checkInsCount).toEqual(2);
   });
+
+  test("should return 0 check-ins count for user with no check-ins", async () => {
+    const { checkInsCount } = await sut.execute({
+      userId: "user-01",
+    });
+
+    expect(checkInsCount).toEqual(0);
+  });
 });

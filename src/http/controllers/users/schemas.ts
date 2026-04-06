@@ -1,6 +1,4 @@
 import { z } from "zod";
-
-// Request schemas
 export const registerBodySchema = z.object({
   name: z.string().describe("Nome completo do usuário"),
   email: z.string().email().describe("Email válido do usuário"),
@@ -12,7 +10,6 @@ export const authenticateBodySchema = z.object({
   password: z.string().min(6).describe("Senha do usuário"),
 });
 
-// Response schemas
 export const authenticateResponseSchema = z.object({
   token: z.string().describe("Token JWT de acesso (válido por 10 minutos)"),
 });

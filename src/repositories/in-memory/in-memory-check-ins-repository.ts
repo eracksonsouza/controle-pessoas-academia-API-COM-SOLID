@@ -7,7 +7,6 @@ import type { CheckIn } from "generated/prisma/client.js";
 export class InMemoryCheckInsRepository implements CheckInsRepository {
   public items: CheckIn[] = [];
 
-  //validando se o check-in existe por id pra evitar check-ins duplicados
   async findById(id: string) {
     const checkIn = this.items.find((item) => item.id === id);
 

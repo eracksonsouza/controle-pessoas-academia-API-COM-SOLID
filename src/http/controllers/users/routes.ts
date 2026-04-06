@@ -65,7 +65,6 @@ export async function usersRoutes(app: FastifyInstance) {
     handler: refresh,
   });
 
-  // Rota protegida que retorna o perfil do usuário autenticado
   app.get("/me", {
     onRequest: [verifyJWT],
     schema: {

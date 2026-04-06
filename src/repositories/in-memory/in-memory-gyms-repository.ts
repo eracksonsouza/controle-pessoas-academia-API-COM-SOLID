@@ -2,7 +2,7 @@ import type { Gym } from "generated/prisma/browser.js";
 import type { GymsRepository } from "../gyms-repository.js";
 import { Prisma } from "generated/prisma/client.js";
 import { randomUUID } from "crypto";
-import { getDistanceBetweenCoordinates } from "@/utils/get-distance-between-coordinates.js"; // adicionado: cálculo de distância
+import { getDistanceBetweenCoordinates } from "@/utils/get-distance-between-coordinates.js";
 
 export class InMemoryGymsRepository implements GymsRepository {
   public items: Gym[] = [];
@@ -25,7 +25,7 @@ export class InMemoryGymsRepository implements GymsRepository {
     longitude: number;
     page: number;
   }) {
-    const MAX_DISTANCE_IN_KILOMETERS = 10; // adicionado: define o raio de proximidade (ajuste fácil)
+  const MAX_DISTANCE_IN_KILOMETERS = 10;
 
     return this.items
       .filter((gym) => {
@@ -35,11 +35,11 @@ export class InMemoryGymsRepository implements GymsRepository {
             latitude: gym.latitude.toNumber(),
             longitude: gym.longitude.toNumber(),
           }
-        ); // adicionado: filtra academias dentro do raio
+        );
 
         return distance <= MAX_DISTANCE_IN_KILOMETERS;
       })
-      .slice((page - 1) * 20, page * 20); // adicionado: paginação padrão (20 por página)
+  .slice((page - 1) * 20, page * 20);
   }
 
   async searchMany(query: string, page: number) {

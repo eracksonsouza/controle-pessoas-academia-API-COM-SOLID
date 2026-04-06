@@ -43,7 +43,7 @@ describe("Validate check-in Use Case", () => {
 
     const twentyOneMinutesInMs = 21 * 60 * 1000;
 
-    vi.advanceTimersByTime(twentyOneMinutesInMs); // avançando 21 minutos
+  vi.advanceTimersByTime(twentyOneMinutesInMs);
 
     await expect(() =>
       sut.execute({
