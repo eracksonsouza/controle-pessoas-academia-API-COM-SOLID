@@ -4,7 +4,7 @@ import { makeValidateCheckInUseCase } from "@/services/factories/make-validate-c
 
 export async function validateCheckIn(
   request: FastifyRequest,
-  reply: FastifyReply
+  reply: FastifyReply,
 ) {
   const validateCheckInParamsSchema = z.object({
     checkInId: z.string().uuid(),

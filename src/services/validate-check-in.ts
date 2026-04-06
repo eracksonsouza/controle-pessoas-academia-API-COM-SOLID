@@ -26,7 +26,7 @@ export class ValidadeCheckInUseCase {
 
     const distanceInMinutesFromCheckInCreation = dayjs(new Date()).diff(
       checkIn.created_at,
-      "minutes"
+      "minutes",
     );
 
     const MAX_MINUTES_FOR_CHECK_IN_VALIDATION = 20;

@@ -25,7 +25,7 @@ export class InMemoryGymsRepository implements GymsRepository {
     longitude: number;
     page: number;
   }) {
-  const MAX_DISTANCE_IN_KILOMETERS = 10;
+    const MAX_DISTANCE_IN_KILOMETERS = 10;
 
     return this.items
       .filter((gym) => {
@@ -34,17 +34,17 @@ export class InMemoryGymsRepository implements GymsRepository {
           {
             latitude: gym.latitude.toNumber(),
             longitude: gym.longitude.toNumber(),
-          }
+          },
         );
 
         return distance <= MAX_DISTANCE_IN_KILOMETERS;
       })
-  .slice((page - 1) * 20, page * 20);
+      .slice((page - 1) * 20, page * 20);
   }
 
   async searchMany(query: string, page: number) {
     const filteredGyms = this.items.filter((gym) =>
-      gym.title.toLowerCase().includes(query.toLowerCase())
+      gym.title.toLowerCase().includes(query.toLowerCase()),
     );
 
     return filteredGyms.slice((page - 1) * 20, page * 20);
