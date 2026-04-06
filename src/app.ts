@@ -12,12 +12,11 @@ import cors from "@fastify/cors";
 
 export const app = fastify();
 
-await app.register(cors, {
-  origin: "http://localhost:5173",
+app.register(cors, {
+  origin: env.CORS_ORIGIN,
   credentials: true,
 });
 
-// Swagger para gerar spec OpenAPI
 app.register(fastifySwagger, {
   openapi: {
     info: {
@@ -44,7 +43,6 @@ app.register(fastifySwagger, {
   },
 });
 
-// Scalar UI para documentação interativa
 app.register(fastifyScalar, {
   routePrefix: "/docs",
   configuration: {
@@ -56,8 +54,6 @@ app.register(fastifyJwt, {
   secret: env.JWT_SECRET,
   cookie: {
     cookieName: "refreshToken",
-    //o signined indica se o cookie deve ser assinado ou não pelo servidor E ELE SENDO FALSE ELE NAO SERA ASSINADO , FAZENDO COM QUE QUALQUER UM POSSA LER O CONTEUDO DO COOKIE
-
     signed: false,
   },
   sign: {
@@ -67,7 +63,6 @@ app.register(fastifyJwt, {
 
 app.register(fastifyCookie);
 
-//trazendo as rotas de usuários e academias para o app principal
 app.register(usersRoutes);
 app.register(gymsRoutes);
 app.register(checkInsRoutes);
@@ -75,13 +70,12 @@ app.register(checkInsRoutes);
 app.setErrorHandler((error, _, reply) => {
   if (error instanceof ZodError) {
     return reply
-      .status(404)
-      .send({ message: "Validation error.", issues: error.format });
+      .status(422)
+      .send({ message: "Validation error.", issues: error.issues });
   }
   if (env.NODE_ENV !== "production") {
     console.error(error);
   } else {
-    //TODO: Mandar um log pra um ferramenta externa, como : DataDog/NewRelic/Sentry
   }
 
   return reply.status(500).send({ message: "Internal server error." });

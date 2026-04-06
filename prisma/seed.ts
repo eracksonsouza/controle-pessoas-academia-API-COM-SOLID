@@ -9,12 +9,6 @@ const prisma = new PrismaClient({ adapter });
 async function main() {
   console.log("🌱 Seeding database...");
 
-  // Limpar dados existentes (opcional - comente se quiser manter dados)
-  // await prisma.checkIn.deleteMany()
-  // await prisma.gym.deleteMany()
-  // await prisma.user.deleteMany()
-
-  // Criar usuário ADMIN
   const adminPassword = await hash("123456", 6);
   const admin = await prisma.user.upsert({
     where: { email: "admin@gympass.com" },
@@ -28,7 +22,6 @@ async function main() {
   });
   console.log("✅ Admin created:", admin.email);
 
-  // Criar usuário MEMBER
   const memberPassword = await hash("123456", 6);
   const member = await prisma.user.upsert({
     where: { email: "member@gympass.com" },
@@ -42,7 +35,6 @@ async function main() {
   });
   console.log("✅ Member created:", member.email);
 
-  // Criar academias
   const gyms = [
     {
       title: "SmartFit Centro",

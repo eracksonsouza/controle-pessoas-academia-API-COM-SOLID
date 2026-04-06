@@ -7,8 +7,7 @@ export async function createGym(request: FastifyRequest, reply: FastifyReply) {
     title: z.string(),
     description: z.string().nullable(),
     phone: z.string().nullable(),
-    //validação de latitude e longitude pra ver se estão dentro dos limites válidos do planeta
-    latitude: z.coerce.number().refine((value ) => {
+    latitude: z.coerce.number().refine((value) => {
       return Math.abs(value) <= 90;
     }),
     longitude: z.coerce.number().refine((value) => {

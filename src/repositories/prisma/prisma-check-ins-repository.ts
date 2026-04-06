@@ -37,8 +37,6 @@ export class PrismaCheckInsRepository implements CheckInsRepository {
       where: {
         user_id: userId,
       },
-      //o skip pula os primeiros registros
-      // ja o take define quantos registros trazer
       skip: (page - 1) * 20,
       take: 20,
     });
@@ -63,8 +61,6 @@ export class PrismaCheckInsRepository implements CheckInsRepository {
       where: {
         user_id: userId,
         created_at: {
-          //gte = greater than or equal (maior ou igual)
-          //lte = less than or equal (menor ou igual)
           gte: startOfDay.toDate(),
           lte: endOfDay.toDate(),
         },

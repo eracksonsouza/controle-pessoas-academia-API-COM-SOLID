@@ -22,7 +22,6 @@ describe("Check-ins endpoints (e2e)", () => {
   });
 
   beforeEach(async () => {
-    // Deletar apenas check-ins das academias de teste
     await prisma.checkIn.deleteMany({
       where: {
         gym: {
@@ -31,7 +30,6 @@ describe("Check-ins endpoints (e2e)", () => {
       },
     });
 
-    // Agora pode deletar as academias de teste sem erro de foreign key
     await prisma.gym.deleteMany({
       where: {
         title: { in: ["Java Gym"] },
@@ -47,7 +45,6 @@ describe("Check-ins endpoints (e2e)", () => {
   test("should be able to make a check-in a gym", async () => {
     const { token } = await createAndAuthenticateUser(app, true);
 
-    // Buscar o usuário criado e limpar seus check-ins
     const user = await prisma.user.findUnique({
       where: { email: "johndoe@example.com" },
     });

@@ -24,7 +24,6 @@ export class AuthenticateUseCase {
     if (!user) {
       throw new InvalidCredentialsError();
     }
-    // no clean code , variaveis booleanas devem iniciar com is, has, can, should, does pois isso deixa claro que o valor é booleano
     const doesPasswordMatches = await compare(password, user.password_hash);
 
     if (!doesPasswordMatches) {

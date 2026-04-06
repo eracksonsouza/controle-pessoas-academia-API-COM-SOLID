@@ -43,12 +43,12 @@ describe("Validate check-in Use Case", () => {
 
     const twentyOneMinutesInMs = 21 * 60 * 1000;
 
-    vi.advanceTimersByTime(twentyOneMinutesInMs); // avançando 21 minutos
+    vi.advanceTimersByTime(twentyOneMinutesInMs);
 
     await expect(() =>
       sut.execute({
         checkInId: createdCheckIn.id,
-      })
+      }),
     ).rejects.toBeInstanceOf(LateCheckInValidationError);
   });
 
@@ -56,7 +56,7 @@ describe("Validate check-in Use Case", () => {
     await expect(() =>
       sut.execute({
         checkInId: "inexistent-check-in-id",
-      })
+      }),
     ).rejects.toBeInstanceOf(ResourceNotFoundError);
   });
 });

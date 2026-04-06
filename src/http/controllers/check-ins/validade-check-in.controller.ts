@@ -4,7 +4,7 @@ import { makeValidateCheckInUseCase } from "@/services/factories/make-validate-c
 
 export async function validateCheckIn(
   request: FastifyRequest,
-  reply: FastifyReply
+  reply: FastifyReply,
 ) {
   const validateCheckInParamsSchema = z.object({
     checkInId: z.string().uuid(),
@@ -18,6 +18,5 @@ export async function validateCheckIn(
     checkInId,
   });
 
-  //204 eh uma resposta sem conteúdo para indicar que a requisição foi bem sucedida
   return reply.status(204).send();
 }

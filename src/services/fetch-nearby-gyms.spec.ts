@@ -40,7 +40,7 @@ describe("Fetch Nearby Gyms Use Case", () => {
     ]);
   });
 
-  test("should be able to fetch nearby gyms withh pagination", async () => {
+  test("should be able to fetch nearby gyms with pagination", async () => {
     for (let i = 1; i <= 22; i++) {
       await gymsRepository.create({
         title: `Gym ${i}`,

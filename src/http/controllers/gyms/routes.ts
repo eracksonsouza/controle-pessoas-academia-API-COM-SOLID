@@ -14,7 +14,7 @@ import {
 import { zodToJsonSchema } from "zod-to-json-schema";
 
 export async function gymsRoutes(app: FastifyInstance) {
-  app.addHook("onRequest", verifyJWT); // Rotas protegidas - somente usuários autenticados
+  app.addHook("onRequest", verifyJWT);
 
   app.get("/gyms/search", {
     schema: {

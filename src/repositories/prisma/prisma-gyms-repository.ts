@@ -23,9 +23,6 @@ export class PrismaGymsRepository implements GymsRepository {
 
   async findManyNearby(params: FindManyNearbyParams) {
     const { latitude, longitude } = params;
-    //selecionando  os gyms proximos usando a formula de haversine
-    //que vai calcular a distancia entre dois pontos usando latitude e longitude
-    // o metodo do prisma $queryRaw permite executar queries raw no banco de dados sql para fazer consultas mais complexas que nao sao possiveis com os metodos convencionais do prisma
     const gyms = await prisma.$queryRaw<Gym[]>`
         SELECT * FROM gyms
         WHERE (6371 * acos(
@@ -44,7 +41,6 @@ export class PrismaGymsRepository implements GymsRepository {
       where: {
         title: {
           contains: query,
-          //O mode insensive faz a busca ignorar maiusculas e minusculas
           mode: "insensitive",
         },
       },
