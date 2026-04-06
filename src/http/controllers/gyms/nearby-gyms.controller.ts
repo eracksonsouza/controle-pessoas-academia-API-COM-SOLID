@@ -10,7 +10,7 @@ export async function nearbyGyms(request: FastifyRequest, reply: FastifyReply) {
   });
 
   const { latitude, longitude, page } = nearbyGymsQuerySchema.parse(
-    request.query
+    request.query,
   );
 
   const fetchNearbyGymsUseCase = makeFetchNearbyGymsUseCase();
